@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConturyBalls Video Merker — Pobierz</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --bg-2: #0f172a;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-3: #34d399;
+      --radius: 22px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.22), transparent 38%),
+        radial-gradient(circle at 86% 12%, rgba(129, 140, 248, 0.22), transparent 36%),
+        radial-gradient(circle at 50% 88%, rgba(52, 211, 153, 0.14), transparent 42%),
+        linear-gradient(145deg, var(--bg) 0%, var(--bg-2) 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #0ea5e9;
+      top: -80px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: #6366f1;
+      bottom: -120px;
+      right: -100px;
+      animation-delay: -6s;
+    }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, -30px) scale(1.08); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      position: sticky;
+      top: 16px;
+      z-index: 20;
+      margin-bottom: 42px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f8fafc 50%, #e11d48 50%);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 18px rgba(225, 29, 72, 0.45);
+      position: relative;
+    }
+    .brand-dot::before,
+    .brand-dot::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border: 1.5px solid #0f172a;
+      border-radius: 50%;
+      top: 11px;
+    }
+    .brand-dot::before { left: 6px; }
+    .brand-dot::after { right: 6px; }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 46px 24px 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      backdrop-filter: blur(12px);
+    }
+
+    .badge-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 12px var(--accent-3);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      background: linear-gradient(120deg, #ffffff 10%, #bae6fd 55%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-primary {
+      color: #06121f;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.48);
+    }
+
+    .btn-glass {
+      color: var(--text);
+      background: var(--glass);
+      border-color: var(--border);
+      backdrop-filter: blur(16px);
+    }
+    .btn-glass:hover {
+      background: var(--glass-strong);
+      transform: translateY(-2px);
+    }
+
+    .meta-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+      padding: 26px;
+    }
+
+    .section {
+      margin-top: 44px;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 18px;
+      padding: 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .voice-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+    }
+    .voice-flag {
+      font-size: 1.35rem;
+    }
+    .voice-name {
+      font-weight: 600;
+      display: block;
+    }
+    .voice-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
+
+    .download-box {
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 24px; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ConturyBalls Video Merker</span>
+      </div>
+      <div class="nav-links">
+        <a href="#funkcje">Funkcje</a>
+        <a href="#glosy">Głosy TTS</a>
+        <a href="#pobierz">Pobierz</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">
+        <span class="badge-pulse"></span>
+        Wersja 1.0.0 • Windows x64
+      </div>
+      <h1>Twórz animacje Countryballs bez ręcznego dłubania w zależnościach</h1>
+      <p class="subtitle">
+        Kompletny projekt desktopowy w Pythonie (<code>PySide6</code>, <code>numpy</code>, <code>scipy</code>, <code>piper-tts</code>) z gotowym instalatorem, który od razu pobiera i wypakowuje FFmpeg oraz 7 lokalnych modeli głosowych Piper ONNX.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://drive.google.com/drive/folders/18ji8KEmlf2s77dapE7RsLkDwrCQwJOd-?usp=sharing" target="_blank" rel="noopener noreferrer">
+          ⬇️ Pobierz z Google Drive
+        </a>
+        <a class="btn btn-glass" href="#funkcje">
+          ✨ Zobacz funkcje
+        </a>
+      </div>
+      <p class="meta-note">Pliki projektu i instalator znajdują się w udostępnionym folderze Google Drive</p>
+    </header>
+
+    <section id="funkcje" class="section">
+      <div class="glass-card">
+        <h2 class="section-title">Co zawiera projekt?</h2>
+        <p class="section-desc">Wszystko działa lokalnie w folderze aplikacji — bez ręcznego ustawiania <code>PATH</code> i bez opcjonalnych przełączników w kreatorze.</p>
+        <div class="grid-3">
+          <div class="feature-card">
+            <div class="icon-box">🎬</div>
+            <h3>Automatyczny FFmpeg</h3>
+            <p>Instalator sam pobiera archiwum <code>ffmpeg-release-essentials.zip</code> i wypakowuje <code>ffmpeg.exe</code>, <code>ffprobe.exe</code> oraz <code>ffplay.exe</code> prosto do folderu aplikacji.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box">🎙️</div>
+            <h3>7 głosów Piper TTS offline</h3>
+            <p>Polskie, angielskie i niemieckie modele <code>.onnx</code> + <code>.onnx.json</code> lądują automatycznie w katalogu <code>voices</code> podczas jednej instalacji.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box">🪟</div>
+            <h3>Desktopowe UI PySide6</h3>
+            <p>Nowoczesny interfejs z obsługą skalowania DPI, mapami, zakładkami Kule / SFX oraz eksportem wideo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="glosy" class="section">
+      <div class="glass-card">
+        <h2 class="section-title">Zestaw głosów pobieranych w instalatorze</h2>
+        <p class="section-desc">Wszystkie modele pochodzą z repozytorium <code>rhasspy/piper-voices</code> na Hugging Face i instalują się domyślnie.</p>
+        <div class="voices-grid">
+          <div class="voice-pill"><span class="voice-flag">🇵🇱</span><div><span class="voice-name">Polski — męski</span><span class="voice-id">pl_PL-darkman-medium</span></div></div>
+          <div class="voice-pill"><span class="voice-flag">🇵🇱</span><div><span class="voice-name">Polski — żeński</span><span class="voice-id">pl_PL-gosia-medium</span></div></div>
+          <div class="voice-pill"><span class="voice-flag">🇵🇱</span><div><span class="voice-name">Polski — lektor</span><span class="voice-id">pl_PL-mc_speech-medium</span></div></div>
+          <div class="voice-pill"><span class="voice-flag">🇺🇸</span><div><span class="voice-name">Angielski — męski</span><span class="voice-id">en_US-hfc_male-medium</span></div></div>
+          <div class="voice-pill"><span class="voice-flag">🇺🇸</span><div><span class="voice-name">Angielski — żeński</span><span class="voice-id">en_US-hfc_female-medium</span></div></div>
+          <div class="voice-pill"><span class="voice-flag">🇩🇪</span><div><span class="voice-name">Niemiecki — męski</span><span class="voice-id">de_DE-thorsten-medium</span></div></div>
+          <div class="voice-pill"><span class="voice-flag">🇩🇪</span><div><span class="voice-name">Niemiecki — żeński</span><span class="voice-id">de_DE-kerstin-low</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pobierz" class="section">
+      <div class="glass-card download-box">
+        <h2 class="section-title">Gotowy do pobrania</h2>
+        <p class="section-desc">Kliknij poniżej, aby przejść bezpośrednio do folderu z plikami na Google Drive.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://drive.google.com/drive/folders/18ji8KEmlf2s77dapE7RsLkDwrCQwJOd-?usp=sharing" target="_blank" rel="noopener noreferrer">
+            📂 Otwórz folder na Google Drive
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Stworzono dla projektu <strong>ConturyBalls Video Merker</strong> • Publisher: <code>ConturyBallsStudio</code>
+    </footer>
+  </div>
+</body>
+</html>
